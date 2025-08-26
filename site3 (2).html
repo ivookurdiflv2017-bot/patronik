@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PATRONIK</title>
+    <meta name="description" content="Patronik forges powerful connections between startups, accelerators, and investors through elaborate networking opportunities and strategic introductions.">
+    <meta name="keywords" content="startup networking, venture capital, business connections, investor introductions, accelerator partnerships">
+    <meta name="author" content="Patronik">
+    <link rel="icon" type="image/x-icon" href="https://raw.githubusercontent.com/TitularHolder/.a/main/glow.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Lora:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Global Styles */
+        :root {
+            --primary: #D4AF37;
+            --secondary: #2c2c2c;
+            --accent: #AA8A2D;
+            --light: #f8f8f8;
+            --dark: #1a1a1a;
+            --grey: #3a3a3a;
+            --light-grey: #4a4a4a;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            color: var(--primary);
+            line-height: 1.6;
+            background-color: var(--secondary);
+            font-family: 'Montserrat', sans-serif;
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5oY5jovMjAwMC9zdmciIHdpZHRoPSI1IiBoZWlnaHQ9IjUiPgo8cmVjdCB3aWR0aD0iNSIgaGVpZ2h0PSI1IiBmaWxsPSIjM2EzYTNhIj48L3JlY3Q+CjxwYXRoIGQ9Ik0wIDVMNSAwWk02IDRMNCA2Wk0tMSAxTDEgLTFaIiBzdHJva2U9IiM0YTZhOGEiIHN0cm9rZS13aWR0aD0iMSI+PC9wYXRoPgo8L3N2Zz4=');
+            background-attachment: fixed;
+            transition: all 0.3s ease;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--dark);
+            padding: 14px 32px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+        
+        .btn:hover {
+            background: #f1c84c;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--dark);
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        h1, h2, h3 {
+            margin-bottom: 20px;
+            line-height: 1.2;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+        }
+        
+        p {
+            margin-bottom: 20px;
+            color: var(--light);
+            font-weight: 300;
+            font-family: 'Lora', serif;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            position: relative;
+            color: var(--primary);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+            background: linear-gradient(45deg, #D4AF37, #FFD700, #C0C0C0, #D4AF37);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 6s ease infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--primary);
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: rgba(26, 26, 26, 0.95);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.4);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+        }
+        
+        .header-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px 0;
+            position: relative;
+        }
+        
+        /* Logo positioned independently in top-left corner */
+        .site-logo {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 120px;
+            z-index: 1001;
+            transition: opacity 0.5s ease;
+        }
+        
+        .logo-title-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .logo {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(45deg, #D4AF37, #FFD700, #C0C0C0, #D4AF37);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 6s ease infinite;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        nav ul li {
+            margin: 0 15px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--light);
+            font-weight: 400;
+            transition: color 0.3s ease;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+            position: absolute;
+            right: 20px;
+            top: 20px;
+        }
+        
+        .language-switcher {
+            position: absolute;
+            right: 60px;
+            top: 25px;
+        }
+        
+        .language-btn {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+        
+        .language-btn:hover {
+            background: var(--primary);
+            color: var(--dark);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding-top: 180px;
+            padding-bottom: 100px;
+            background: linear-gradient(rgba(26, 26, 26, 0.85), rgba(26, 26, 26, 0.85)), url('https://images.unsplash.com/photo-1560472355-536de3962603?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .hero-text h1 {
+            font-size: 3.8rem;
+            margin-bottom: 25px;
+            color: var(--primary);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(45deg, #D4AF37, #FFD700, #C0C0C0, #D4AF37);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 6s ease infinite;
+        }
+        
+        .hero-text p {
+            font-size: 1.3rem;
+            color: var(--light);
+            margin-bottom: 35px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        /* Services Section */
+        .services {
+            background-color: var(--grey);
+            background-image: 
+                linear-gradient(rgba(58, 58, 58, 0.9), rgba(58, 58, 58, 0.9)),
+                url('data:image/svg+xml;utf8,<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="100" height="100" fill="%233a3a3a"/><path d="M0 0L100 100M100 0L0 100" stroke="%234a4a4a" stroke-width="2"/></svg>');
+            background-size: cover, 200px;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background: var(--light-grey);
+            padding: 40px 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            text-align: center;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .service-card p {
+            color: var(--light);
+        }
+        
+        /* Team Section */
+        .team {
+            background: linear-gradient(rgba(26, 26, 26, 0.9), rgba(26, 26, 26, 0.9)), url('https://images.unsplash.com/photo-1568992687947-868a62a9f521?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1332&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+        }
+        
+        .team-intro {
+            max-width: 800px;
+            margin: 0 auto 50px;
+            text-align: center;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .team-member {
+            text-align: center;
+            background: var(--light-grey);
+            padding: 30px 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+        
+        .team-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--primary);
+            margin: 0 auto 20px;
+            border: 3px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            font-size: 2.5rem;
+            font-family: 'Cinzel', serif;
+        }
+        
+        .team-member h3 {
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .team-member p {
+            color: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .role-icon {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        /* Contact Section */
+        .contact {
+            background-color: var(--grey);
+            background-image: 
+                linear-gradient(rgba(58, 58, 58, 0.9), rgba(58, 58, 58, 0.9)),
+                url('data:image/svg+xml;utf8,<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="100" height="100" fill="%233a3a3a"/><path d="M20,20 L80,80 M80,20 L20,80" stroke="%234a4a4a" stroke-width="2"/></svg>');
+            background-size: cover, 180px;
+        }
+        
+        .contact-container {
+            display: flex;
+            gap: 50px;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-form {
+            flex: 1;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: var(--dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-right: 15px;
+        }
+        
+        .phone-number {
+            font-family: monospace;
+            letter-spacing: 1px;
+            user-select: none;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--primary);
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 4px;
+            font-size: 1rem;
+            background: var(--light-grey);
+            color: var(--light);
+            transition: border-color 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--light);
+            padding: 60px 0 30px;
+            text-align: center;
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: block;
+            font-family: 'Cinzel', serif;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        
+        .social-links a:hover {
+            background: var(--primary);
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            color: #cbd5e1;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-text {
+                padding-right: 0;
+                margin-bottom: 40px;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+            
+            .contact-container {
+                flex-direction: column;
+            }
+            
+            .hero-text h1 {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+                padding: 20px 0;
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .language-switcher {
+                right: 50px;
+                top: 20px;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .logo {
+                font-size: 2.2rem;
+            }
+            
+            .header-container {
+                padding: 5px 0;
+            }
+            
+            .hero {
+                padding-top: 160px;
+                padding-bottom: 80px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-buttons .btn {
+                margin-bottom: 10px;
+                width: 100%;
+                max-width: 250px;
+                text-align: center;
+            }
+            
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            /* Responsive adjustments for the logo */
+            .site-logo {
+                height: 80px;
+                left: 15px;
+            }
+            
+            .logo-title-container {
+                margin-top: 10px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .site-logo {
+                height: 120px;
+                left: 10px;
+            }
+            
+            .logo {
+                font-size: 1.8rem;
+                letter-spacing: 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <!-- Logo placed independently in top-left corner -->
+            <img src="https://raw.githubusercontent.com/TitularHolder/.a/main/glow.png" class="site-logo" id="logo">
+            
+            <div class="logo-title-container">
+                <a href="#" class="logo">PATRONIK</a>
+            </div>
+            
+            <div class="language-switcher">
+                <button class="language-btn" id="languageToggle">BG</button>
+            </div>
+            
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#services" data-i18n="nav.services">Services</a></li>
+                    <li><a href="#team" data-i18n="nav.team">Team</a></li>
+                    <li><a href="#contact" data-i18n="nav.contact">Contacts</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1 data-i18n="hero.title">NETWORKING FOR VISIONARIES</h1>
+                <p data-i18n="hero.subtitle">Patronik forges lasting connections between startups, accelerators, and investors. We offer premium networking opportunities, strategic introductions, and unparalleled resources to transform your vision into a market-dominating enterprise.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn" data-i18n="hero.cta1">Request Introduction</a>
+                    <a href="#services" class="btn btn-outline" data-i18n="hero.cta2">Discover Opportunities</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title text-center" data-i18n="services.title">Our Exclusive Networking Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3 data-i18n="services.card1.title">Startup Connections</h3>
+                    <p data-i18n="services.card1.text">We connect innovative startups with the right partners, investors, and mentors to accelerate growth and success.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-bridge"></i>
+                    </div>
+                    <h3 data-i18n="services.card2.title">Accelerator Bridges</h3>
+                    <p data-i18n="services.card2.text">We create partnerships between accelerators to share resources, knowledge, and opportunities for mutual benefit.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 data-i18n="services.card3.title">Investor Introductions</h3>
+                    <p data-i18n="services.card3.text">We connect promising start-ups with our network of angel investors, venture capitalists and strategic partners.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="team">
+        <div class="container">
+            <h2 class="section-title text-center" data-i18n="team.title">Our Leadership Team</h2>
+            <div class="team-intro">
+                <p data-i18n="team.intro">Our leadership team has unparalleled expertise in entrepreneurship, technology and investment, honed over countless endeavours. Our team is united in our vision to drive business growth and success through meaningful connections.</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="team-image">
+                        IU
+                    </div>
+                    <h3><i class="fas fa-user-tie role-icon"></i> <span data-i18n="team.member1.name">Ivo Urdov</span></h3>
+                    <p><i class="fas fa-crown role-icon"></i> <span data-i18n="team.member1.position">Founder and CEO</span></p>
+                </div>
+                <div class="team-member">
+                    <div class="team-image">
+                        KM
+                    </div>
+                    <h3><i class="fas fa-user-tie role-icon"></i> <span data-i18n="team.member2.name">Kaloyan Markov</span></h3>
+                    <p><i class="fas fa-chart-line role-icon"></i> <span data-i18n="team.member2.position">Chief Information Analytic</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title text-center" data-i18n="contact.title">Request Exclusive Access</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3 data-i18n="contact.ready">Ready to expand your network?</h3>
+                    <p data-i18n="contact.description">Submit your application or reach out to our team with questions about our networking programs.</p>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h4 data-i18n="contact.address.title">Location</h4>
+                            <p data-i18n="contact.address.text">Blagoevgrad, Bulgaria</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4 data-i18n="contact.email.title">Email</h4>
+                            <p>info@patronik.com</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h4 data-i18n="contact.phone.title">Phone</h4>
+                            <p class="phone-number">+(359) 89 761 4215</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name" data-i18n="contact.form.name">Full Name</label>
+                            <input type="text" id="name" placeholder="" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" data-i18n="contact.form.email">Email Address</label>
+                            <input type="email" id="email" placeholder="" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="company" data-i18n="contact.form.company">Company Name</label>
+                            <input type="text" id="company" placeholder="" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message" data-i18n="contact.form.message">Your Message</label>
+                            <textarea id="message" placeholder="" required></textarea>
+                        </div>
+                        <button type="submit" class="btn" data-i18n="contact.form.button">Request Connections</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <a href="#" class="footer-logo">PATRONIK</a>
+            <div class="social-links">
+
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 PATRONIK Networking. <span data-i18n="footer.rights">All rights reserved.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Language support
+        const translations = {
+            en: {
+                // Navigation
+                'nav.services': 'Services',
+                'nav.team': 'Team',
+                'nav.contact': 'Contacts',
+                
+                // Hero
+                'hero.title': 'ELITE NETWORKING FOR VISIONARIES',
+                'hero.subtitle': 'Patronik forges lasting connections between startups, accelerators, and investors. We offer premium networking opportunities, strategic introductions, and unparalleled resources to transform your vision into a market-dominating enterprise.',
+                'hero.cta1': 'Request Introduction',
+                'hero.cta2': 'Discover Opportunities',
+                
+                // Services
+                'services.title': 'Our Exclusive Networking Services',
+                'services.card1.title': 'Startup Connections',
+                'services.card1.text': 'We connect innovative startups with the right partners, investors, and mentors to accelerate growth and success.',
+                'services.card2.title': 'Accelerator Bridges',
+                'services.card2.text': 'We create partnerships between accelerators to share resources, knowledge, and opportunities for mutual benefit.',
+                'services.card3.title': 'Investor Introductions',
+                'services.card3.text': 'We connect promising startups with our network of angel investors, venture capitalists, and strategic partners.',
+                
+                // Team
+                'team.title': 'Our Leadership Team',
+                'team.intro': 'Our leadership brings together decades of experience in entrepreneurship, technology, and investment. With a shared vision for empowering innovation, our team works tirelessly to create meaningful connections that drive business growth and success.',
+                'team.member1.name': 'Ivo Urdov',
+                'team.member1.position': 'Founder and CEO',
+                'team.member2.name': 'Kaloyan Markov',
+                'team.member2.position': 'Chief Information Analytic',
+                
+                // Contact
+                'contact.title': 'Request Exclusive Access',
+                'contact.ready': 'Ready to expand your network?',
+                'contact.description': 'Submit your application or reach out to our team with questions about our networking programs.',
+                'contact.address.title': 'Location',
+                'contact.address.text': 'Blagoevgrad, Bulgaria',
+                'contact.email.title': 'Email',
+                'contact.phone.title': 'Phone',
+                'contact.form.name': 'Full Name',
+                'contact.form.email': 'Email Address',
+                'contact.form.company': 'Company Name',
+                'contact.form.message': 'Your Message',
+                'contact.form.button': 'Request Connections',
+                
+                // Footer
+                'footer.rights': 'All rights reserved.'
+            },
+            bg: {
+                // Navigation
+                'nav.services': 'Услуги',
+                'nav.team': 'Екип',
+                'nav.contact': 'Контакти',
+                
+                // Hero
+                'hero.title': 'МРЕЖА ЗА ВИЗИОНЕРИ',
+                'hero.subtitle': 'Patronik създава трайни връзки между стартъпи, акселератори и инвеститори. Ние предлагаме премиум възможности за мрежово свързване, стратегически представяния и безпрецедентни ресурси, за да превърнем Вашата визия в доминиращо предприятие на пазара.',
+                'hero.cta1': 'Заявка за представяне',
+                'hero.cta2': 'възможности',
+                
+                // Services
+                'services.title': 'Нашите Ексклузивни Услуги',
+                'services.card1.title': 'Връзки между стартъпи',
+                'services.card1.text': 'Свързваме иновативни стартъпи с подходящи партньори, инвеститори и ментори за ускорен растеж и успех.',
+                'services.card2.title': 'Мостове между акселератори',
+                'services.card2.text': 'Създаваме партньорства между акселератори за споделяне на ресурси, знания и възможности за взаимна изгода.',
+                'services.card3.title': 'Представяне пред инвеститори',
+                'services.card3.text': 'Свързваме обещаващи стартъпи с нашата мрежа от бизнес ангели, венчър капиталисти и стратегически партньори.',
+                
+                // Team
+                'team.title': 'Нашият Ръководен Екип',
+                'team.intro': 'Нашият директорски екип притежава несравним опит в областта на предприемачеството, технологиите и инвестициите, усъвършенстван в безбройни начинания. Екипът ни е обединен от нашата визия да стимулираме растежа и успеха на бизнеса чрез значими връзки.',
+                'team.member1.name': 'Иво Урдов',
+                'team.member1.position': 'Основател и CEO',
+                'team.member2.name': 'Калоян Марков',
+                'team.member2.position': 'Главен информационен § бизнес анализатор',
+                
+                // Contact
+                'contact.title': 'Заявка',
+                'contact.ready': 'Готови ли сте да разширите Вашата мрежа?',
+                'contact.description': 'Изпратете Вашата кандидатура или се свържете с нашия екип с въпроси за нашите услуги.',
+                'contact.address.title': 'Локация',
+                'contact.address.text': 'Благоевград, България',
+                'contact.email.title': 'Имейл',
+                'contact.phone.title': 'Телефон',
+                'contact.form.name': 'Пълно име',
+                'contact.form.email': 'Имейл адрес',
+                'contact.form.company': 'Име на компанията',
+                'contact.form.message': 'Вашето съобщение',
+                'contact.form.button': 'Заявка за връзки',
+                
+                // Footer
+                'footer.rights': 'Всички права запазени.'
+            }
+        };
+
+        let currentLanguage = 'en';
+
+        function setPlaceholders() {
+            document.getElementById('name').placeholder = document.querySelector('[data-i18n="contact.form.name"]').textContent;
+            document.getElementById('email').placeholder = document.querySelector('[data-i18n="contact.form.email"]').textContent;
+            document.getElementById('company').placeholder = document.querySelector('[data-i18n="contact.form.company"]').textContent;
+            document.getElementById('message').placeholder = document.querySelector('[data-i18n="contact.form.message"]').textContent;
+        }
+
+        function switchLanguage(lang) {
+            currentLanguage = lang;
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    if (element.placeholder !== undefined) {
+                        element.placeholder = translations[lang][key];
+                    } else {
+                        element.textContent = translations[lang][key];
+                    }
+                }
+            });
+            
+            // Update button text
+            document.getElementById('languageToggle').textContent = lang === 'en' ? 'BG' : 'EN';
+            
+            // Set placeholders for form fields
+            setPlaceholders();
+        }
+
+        // Logo transition function
+        function transitionLogo() {
+            const logo = document.getElementById('logo');
+            logo.style.opacity = 0;
+            
+            setTimeout(() => {
+                logo.src = "https://raw.githubusercontent.com/TitularHolder/.a/main/glow.png";
+                logo.style.opacity = 1;
+            }, 500);
+        }
+
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('nav ul').classList.toggle('show');
+        });
+
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const message = currentLanguage === 'en' 
+                ? 'Thank you for your application! We will contact you soon.' 
+                : 'Благодарим ви за Вашата кандидатура! Ще се свържем с вас скоро.';
+            alert(message);
+            this.reset();
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId !== '#') {
+                    const targetElement = document.querySelector(targetId);
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    document.querySelector('nav ul').classList.remove('show');
+                }
+            });
+        });
+
+        // Language toggle
+        document.getElementById('languageToggle').addEventListener('click', function() {
+            switchLanguage(currentLanguage === 'en' ? 'bg' : 'en');
+        });
+
+        // Initialize placeholders
+        document.addEventListener('DOMContentLoaded', function() {
+            setPlaceholders();
+            
+            // Start logo transition after page loads
+            setTimeout(transitionLogo, 2000);
+        });
+    </script>
+</body>
+</html>
